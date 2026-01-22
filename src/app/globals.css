@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
+  --primary: #001e3c;
+  --primary-light: #002d5a;
+  --secondary: #c5a059; /* Gold accent */
+  --accent: #c5a059;
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --foreground: #1a1a1a;
+  --muted: #f4f6f8;
+  --muted-foreground: #637381;
+  --border: #e5e7eb;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +20,52 @@
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary {
+  @apply bg-[#001e3c] text-white px-6 py-3 rounded-md font-semibold transition-all hover:bg-[#002d5a] active:scale-95;
+}
+
+.btn-outline {
+  @apply border-2 border-[#001e3c] text-[#001e3c] px-6 py-3 rounded-md font-semibold transition-all hover:bg-[#001e3c] hover:text-white active:scale-95;
+}
+
+.btn-accent {
+  @apply bg-[#c5a059] text-white px-6 py-3 rounded-md font-semibold transition-all hover:bg-[#b08d4a] active:scale-95;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
